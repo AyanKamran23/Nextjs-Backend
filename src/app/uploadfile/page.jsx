@@ -160,7 +160,7 @@ export default function UploadTestPage() {
         </p>
 
         {images.length === 0 ? (
-          <p className="text-sm text-gray-500">Abhi koi image saved nahi hai.</p>
+          <p className="text-sm text-gray-500">No Images are there!</p>
         ) : (
           <div className="pl-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {images.map((img) => {
