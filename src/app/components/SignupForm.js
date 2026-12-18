@@ -7,6 +7,7 @@ export default function SignupForm({ onSuccess }) {
     const [password, setpassword] = useState("");
     const [message, setmessage] = useState("");
     const [loading, setloading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     async function handleSignup(e){
         e.preventDefault();
@@ -47,8 +48,19 @@ export default function SignupForm({ onSuccess }) {
             className="border p-2 rounded-2xl" />
             <input type="email" placeholder="Email" value={email} onChange={(e)=> setemail(e.target.value)} required 
             className="border p-2 rounded-2xl" />
-            <input type="password" placeholder="Password" value={password} onChange={(e)=> setpassword(e.target.value)} required 
-            minLength={6} className="border p-2 rounded-2xl" />
+            <div className="relative">
+                <input type={showPassword ? "text" : "password"} placeholder="Password" value={password} onChange={(e)=> setpassword(e.target.value)} required 
+                minLength={6} className="border p-2 pr-14 rounded-2xl w-full" />
+                <button
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-sm"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                >
+                    {showPassword ? "Hide" : "Show"}
+                </button>
+            </div>
             <button type="submit" disabled={loading} className="bg-black text-white py-2 rounded-2xl disabled:opacity-50">
                 {loading ? "Creating..." : "Create Account"}
             </button>
