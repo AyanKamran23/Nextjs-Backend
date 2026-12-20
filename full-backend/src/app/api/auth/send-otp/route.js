@@ -48,6 +48,7 @@ export async function POST(request) {
       { status: 200 }
     );
   } catch (error) {
+    console.error("OTP bhejne mein error:", error);
     return NextResponse.json(
       { success: false, message: error.message || "OTP send nahi ho saka" },
       { status: 500 }
